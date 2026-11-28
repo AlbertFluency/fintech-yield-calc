@@ -7,39 +7,6 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-      .an-banner-cta {
-      display: inline-block;
-      background: var(--accent-amber);
-      color: #FFFFFF !important;
-      text-decoration: none;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 16px;
-      border-radius: 8px;
-      white-space: nowrap;
-      transition: background 0.15s ease;
-    }
-    .an-banner-cta:hover { background: #B45309; }
-    .an-card-cta {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: var(--text-primary);
-      color: #FFFFFF !important;
-      text-decoration: none;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      transition: background 0.15s ease;
-    }
-    .an-card-cta:hover { background: #374151; }
-    .an-platform-card.is-winner .an-card-cta { background: var(--accent-amber); }
-    .an-platform-card.is-winner .an-card-cta:hover { background: #B45309; }
-
   <style>
     :root {
       --bg-main: #FFFFFF;
@@ -48,6 +15,8 @@
       --text-primary: #1E2226;
       --text-secondary: #5A626A;
       --accent-amber: #D97706;
+      --brand-teal: #116B63;
+      --brand-teal-hover: #0D544E;
       --winner-green: #0F766E;
       --winner-green-bg: #CCFBF1;
       --danger-red: #B91C1C;
@@ -80,19 +49,19 @@
     .an-input-pill { display: flex; align-items: center; background: var(--bg-main); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
     .an-input-pill span { color: var(--text-secondary); font-weight: 600; font-size: 14px; margin-right: 4px; }
     .an-input-pill input { width: 88px; border: none; outline: none; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: var(--text-primary); text-align: right; font-variant-numeric: tabular-nums; }
-    .an-slider { width: 100%; accent-color: var(--accent-amber); cursor: pointer; margin-top: 4px; }
+    .an-slider { width: 100%; accent-color: var(--brand-teal); cursor: pointer; margin-top: 4px; }
 
-    .an-sub-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 16px; background: var(--bg-soft); border: 1px solid var(--border-subtle); border-radius: 10px; margin-bottom: 18px; }
+        .an-sub-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 16px; background: var(--bg-soft); border: 1px solid var(--border-subtle); border-radius: 10px; margin-bottom: 18px; }
     .an-select-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .an-select-group label { font-size: 13px; font-weight: 600; color: var(--text-primary); }
     .an-select { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; color: var(--text-primary); background: var(--bg-main); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 7px 12px; cursor: pointer; outline: none; }
-    .an-select:focus { border-color: var(--accent-amber); }
+    .an-select:focus { border-color: var(--brand-teal); }
     .an-verified-pill { font-size: 11.5px; font-weight: 600; color: var(--winner-green); background: var(--winner-green-bg); padding: 5px 10px; border-radius: 999px; }
     .an-summary-banner {
       background: var(--text-primary);
       color: #FFFFFF;
       border-radius: 10px;
-      padding: 16px 20px;
+      padding: 15px 20px;
       font-size: 14.5px;
       display: flex;
       flex-wrap: wrap;
@@ -101,11 +70,27 @@
       gap: 12px;
       margin-bottom: 24px;
     }
-    .an-summary-banner strong { color: #FBBF24; }
+    .an-summary-banner strong { color: #5EEAD4; }
+    .an-banner-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brand-teal);
+      color: #FFFFFF !important;
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .an-banner-cta:hover { background: var(--brand-teal-hover); }
     .an-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .an-platform-card { position: relative; background: var(--bg-main); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 22px 18px; display: flex; flex-direction: column; justify-content: space-between; }
-    .an-platform-card.is-winner { border: 2px solid var(--accent-amber); background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 35%); }
-    .an-winner-badge { position: absolute; top: -11px; right: 14px; background: var(--accent-amber); color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+    .an-platform-card.is-winner { border: 2px solid var(--brand-teal); background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 35%); }
+    .an-winner-badge { position: absolute; top: -11px; right: 14px; background: var(--brand-teal); color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
     .an-platform-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
     .an-platform-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700; color: var(--text-primary); line-height: 1.25; }
     .an-apy-tag { font-size: 11.5px; font-weight: 700; color: var(--winner-green); background: var(--winner-green-bg); padding: 3px 8px; border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -118,17 +103,35 @@
     .an-breakdown-list li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--bg-soft); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
     .an-breakdown-list li:last-child { border-bottom: none; font-weight: 600; color: var(--text-primary); }
     .an-val-pos { color: var(--winner-green); font-weight: 600; }
+    .an-card-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--brand-teal);
+      color: #FFFFFF !important;
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      transition: background 0.15s ease;
+    }
+    .an-card-cta:hover { background: var(--brand-teal-hover); }
     .an-card-note { font-size: 11px; color: var(--text-secondary); background: var(--bg-soft); padding: 9px 10px; border-radius: 6px; line-height: 1.45; }
     .an-footer-fx { margin-top: 18px; font-size: 11.5px; color: var(--text-secondary); text-align: right; }
     @media (max-width: 640px) { .an-calc-card { padding: 18px 14px; } .an-net-value { font-size: 23px; } }
   </style>
 </head>
 
-<body>
+  <body>
   <div id="an-fintech-calc-wrapper">
     <div class="an-calc-card">
       <div class="an-instructions">
-        <strong>How to use this calculator:</strong> Enter how much cash you hold in <strong>EUR (€)</strong>, <strong>USD ($)</strong>, and <strong>GBP (£)</strong>, then select a Revolut plan and Trade Republic status.
+        <strong>How to use this calculator:</strong> Enter how much cash you hold in <strong>EUR (€)</strong>, <strong>USD ($)</strong>, and <strong>GBP (£)</strong>, then select your Revolut plan and Trade Republic status. Individual currency earnings are shown on each card, while your <strong>Est. 1-Year Net Benefit</strong> is converted into <strong>EUR (€)</strong> (blending 4-month welcome promos and subtracting any paid plan fees).
       </div>
 
       <div class="an-controls-grid">
@@ -191,7 +194,7 @@
         <span>Calculating best option for your cash balances...</span>
       </div>
 
-      <div class="an-results-grid">
+            <div class="an-results-grid">
         <div class="an-platform-card" id="card-tr">
           <div>
             <div class="an-platform-header">
@@ -210,9 +213,11 @@
               <li><span>Taxes</span><span>Withheld automatically</span></li>
             </ul>
           </div>
-          <div class="an-card-note">
+          <div>
             <a class="an-card-cta" id="link-tr" href="https://traderepublic.com" target="_blank" rel="noopener noreferrer">Explore Trade Republic →</a>
-            <strong>Conditions:</strong> EUR balances only. New client 4% promo applies up to €20k (until 01/03/2027). €100k bank deposit protection. Optional 1% Saveback requires €50/mo investing.
+            <div class="an-card-note">
+              <strong>Conditions:</strong> EUR balances only. New client 4.00% promo applies up to €20k (until 01/03/2027), blended here as 4 mos promo + 8 mos standard. €100k bank deposit protection. Optional 1% Saveback requires €50/mo investing.
+            </div>
           </div>
         </div>
 
@@ -234,9 +239,11 @@
               <li><span>Taxes</span><span>Not withheld (declare)</span></li>
             </ul>
           </div>
-          <div class="an-card-note">
+          <div>
             <a class="an-card-cta" id="link-wise" href="https://wise.com" target="_blank" rel="noopener noreferrer">Explore Wise →</a>
-            <strong>Conditions:</strong> Rates shown are net of Wise's fund fee. €20k investor protection. Interest must be declared on your tax return.
+            <div class="an-card-note">
+              <strong>Conditions:</strong> Rates shown are net of Wise's fund fee. You must choose <em>either</em> Interest <em>or</em> 0.5% card cashback (cannot combine). €20k investor protection. Interest is paid gross and must be declared on your tax return.
+            </div>
           </div>
         </div>
 
@@ -258,13 +265,15 @@
               <li><span>Taxes</span><span>Not withheld (declare)</span></li>
             </ul>
           </div>
-          <div class="an-card-note">
+          <div>
             <a class="an-card-cta" id="link-ly" href="https://lightyear.com" target="_blank" rel="noopener noreferrer">Explore Lightyear →</a>
-            <strong>Conditions:</strong> Invested in BlackRock money-market funds across EUR, USD &amp; GBP Vaults with no balance cap and €0 monthly fee. €20k investor protection. Interest must be declared on your tax return.
+            <div class="an-card-note">
+              <strong>Conditions:</strong> Invested in BlackRock money-market funds across EUR, USD &amp; GBP Vaults with no balance cap and €0 monthly fee. €20k investor protection. Interest is paid gross and must be declared on your tax return.
+            </div>
           </div>
         </div>
 
-        <div class="an-platform-card" id="card-rev-flex">
+                      <div class="an-platform-card" id="card-rev-flex">
           <div>
             <div class="an-platform-header">
               <span class="an-platform-name">Revolut Flexible Funds</span>
@@ -282,9 +291,11 @@
               <li><span>Taxes</span><span>Not withheld (declare)</span></li>
             </ul>
           </div>
-          <div class="an-card-note">
+          <div>
             <a class="an-card-cta" id="link-rev-flex" href="https://revolut.com" target="_blank" rel="noopener noreferrer">Explore Revolut →</a>
-            <strong>Conditions:</strong> Paid plans unlock higher EUR, USD &amp; GBP rates (annual plan fee is deducted from the net benefit above). €22k investor protection. Fund gains must be declared manually.
+            <div class="an-card-note">
+              <strong>Conditions:</strong> Paid plans unlock higher EUR, USD &amp; GBP rates (annual plan fee is deducted from the net benefit above). €22k investor protection. Fund gains are paid gross and must be declared manually.
+            </div>
           </div>
         </div>
 
@@ -306,9 +317,11 @@
               <li><span>Taxes</span><span>Withheld automatically</span></li>
             </ul>
           </div>
-          <div class="an-card-note">
+          <div>
             <a class="an-card-cta" id="link-rev-sav" href="https://revolut.com" target="_blank" rel="noopener noreferrer">Explore Revolut →</a>
-            <strong>Conditions:</strong> EUR only. Requires at least <strong>3 card purchases of €5+ per month</strong> to unlock the rate. €100k bank deposit protection.
+            <div class="an-card-note">
+              <strong>Conditions:</strong> EUR only. Requires at least <strong>3 card purchases of €5+ per month</strong> to unlock the rate. Blends 4 mos welcome promo + 8 mos standard rate (annual plan fee deducted above). €100k bank deposit protection.
+            </div>
           </div>
         </div>
       </div>
@@ -333,13 +346,13 @@
 
       var rateData = {
         lastUpdated: 'Nov 28, 2026',
-             links: {
-       tradeRepublic: 'https://traderepublic.com',
-       wise: 'https://wise.com',
-       lightyear: 'https://lightyear.com',
-       revolutFlex: 'https://revolut.com',
-       revolutSavings: 'https://revolut.com'
-     },
+        links: {
+          tradeRepublic: 'https://traderepublic.com',
+          wise: 'https://wise.com',
+          lightyear: 'https://lightyear.com',
+          revolutFlex: 'https://revolut.com',
+          revolutSavings: 'https://revolut.com'
+        },
         tradeRepublic: { standardEur: 2.50, promoEur: 4.00, promoCap: 20000 },
         wise: { eur: 2.32, usd: 3.66, gbp: 3.47 },
         lightyear: { eur: 2.51, usd: 4.05, gbp: 3.99 },
@@ -374,7 +387,7 @@
         else el.classList.remove('negative');
       }
 
-      function calculate() {
+           function calculate() {
         var eur = Math.max(0, parseFloat(eurInput.value) || 0);
         var usd = Math.max(0, parseFloat(usdInput.value) || 0);
         var gbp = Math.max(0, parseFloat(gbpInput.value) || 0);
@@ -483,7 +496,6 @@
             '<span>Winner for your profile: <strong>' + winner.name + '</strong> (<strong>' + fmtCur(winner.net, '€', true) + '/yr</strong> • ahead by ' + fmtCur(diff, '€', false) + ')</span>' +
             '<a class="an-banner-cta" href="' + winner.url + '" target="_blank" rel="noopener noreferrer">Explore ' + winner.shortName + ' →</a>';
         }
-
       }
 
       eurInput.addEventListener('input', function () { syncPair(eurInput, eurSlider, eurInput); });
