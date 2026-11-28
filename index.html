@@ -131,13 +131,13 @@
   <div id="an-fintech-calc-wrapper">
     <div class="an-calc-card">
       <div class="an-instructions">
-        <strong>How to use this calculator:</strong> Enter how much cash you hold in <strong>EUR (€)</strong>, <strong>USD ($)</strong>, and <strong>GBP (£)</strong>, then select your Revolut plan and Trade Republic status. Individual currency earnings are shown on each card, while your <strong>Est. 1-Year Net Benefit</strong> is converted into <strong>EUR (€)</strong> (blending 4-month welcome promos and subtracting any paid plan fees).
+        <strong>How to use this calculator:</strong> Enter how much cash you hold in <strong>EUR (€)</strong>, <strong>USD ($)</strong>, and <strong>GBP (£)</strong>, then select a Revolut and a Trade Republic plan.
       </div>
 
       <div class="an-controls-grid">
         <div class="an-control-box">
           <div class="an-label-row">
-            <label class="an-label" for="an-eur-input">Euro Cash Balance</label>
+            <label class="an-label" for="an-eur-input">Euro</label>
             <div class="an-input-pill">
               <span>€</span>
               <input type="number" id="an-eur-input" value="10000" min="0" max="500000" step="500">
@@ -148,7 +148,7 @@
 
         <div class="an-control-box">
           <div class="an-label-row">
-            <label class="an-label" for="an-usd-input">USD Cash Balance</label>
+            <label class="an-label" for="an-usd-input">USD</label>
             <div class="an-input-pill">
               <span>$</span>
               <input type="number" id="an-usd-input" value="0" min="0" max="500000" step="500">
@@ -159,7 +159,7 @@
 
         <div class="an-control-box">
           <div class="an-label-row">
-            <label class="an-label" for="an-gbp-input">GBP Cash Balance</label>
+            <label class="an-label" for="an-gbp-input">GBP</label>
             <div class="an-input-pill">
               <span>£</span>
               <input type="number" id="an-gbp-input" value="0" min="0" max="500000" step="500">
@@ -171,7 +171,7 @@
 
       <div class="an-sub-row">
         <div class="an-select-group">
-          <label for="an-revolut-plan">Revolut Plan:</label>
+          <label for="an-revolut-plan">Revolut:</label>
           <select id="an-revolut-plan" class="an-select">
             <option value="standard" selected>Standard (€0/mo)</option>
             <option value="plus">Plus (€3.99/mo)</option>
@@ -180,7 +180,7 @@
             <option value="ultra">Ultra (€55.00/mo)</option>
           </select>
 
-          <label for="an-tr-status">Trade Republic Status:</label>
+          <label for="an-tr-status">Trade Republic:</label>
           <select id="an-tr-status" class="an-select">
             <option value="promo" selected>New Customer (4% 4-Mo Promo + Standard)</option>
             <option value="standard">Existing Customer (Standard Rate Only)</option>
@@ -207,16 +207,16 @@
               <div class="an-net-value" id="net-tr">+€300.00</div>
             </div>
             <ul class="an-breakdown-list">
-              <li><span>EUR Interest (12 mos)</span><span class="an-val-pos" id="eur-tr">+€300.00</span></li>
-              <li><span>USD Interest (12 mos)</span><span>$0.00 (EUR only)</span></li>
-              <li><span>GBP Interest (12 mos)</span><span>£0.00 (EUR only)</span></li>
+              <li><span>EUR Interest</span><span class="an-val-pos" id="eur-tr">+€300.00</span></li>
+              <li><span>USD Interest</span><span>(EUR only)</span></li>
+              <li><span>GBP Interest</span><span>(EUR only)</span></li>
               <li><span>Taxes</span><span>Withheld automatically</span></li>
             </ul>
           </div>
           <div>
             <a class="an-card-cta" id="link-tr" href="https://traderepublic.com" target="_blank" rel="noopener noreferrer">Explore Trade Republic →</a>
             <div class="an-card-note">
-              <strong>Conditions:</strong> EUR balances only. New client 4.00% promo applies up to €20k (until 01/03/2027), blended here as 4 mos promo + 8 mos standard. €100k bank deposit protection. Optional 1% Saveback requires €50/mo investing.
+              <strong>Conditions:</strong> EUR only. New client 4.00% until 01/03/2027 (promo applies up to €20k). €100k bank deposit protection. Optional 1% Saveback requires €50/mo investing.
             </div>
           </div>
         </div>
@@ -233,16 +233,16 @@
               <div class="an-net-value" id="net-wise">+€232.00</div>
             </div>
             <ul class="an-breakdown-list">
-              <li><span>EUR Interest (12 mos)</span><span class="an-val-pos" id="eur-wise">+€232.00</span></li>
-              <li><span>USD Interest (12 mos)</span><span class="an-val-pos" id="usd-wise">+$0.00</span></li>
-              <li><span>GBP Interest (12 mos)</span><span class="an-val-pos" id="gbp-wise">+£0.00</span></li>
+              <li><span>EUR Interest</span><span class="an-val-pos" id="eur-wise">+€232.00</span></li>
+              <li><span>USD Interest</span><span class="an-val-pos" id="usd-wise">+$0.00</span></li>
+              <li><span>GBP Interest</span><span class="an-val-pos" id="gbp-wise">+£0.00</span></li>
               <li><span>Taxes</span><span>Not withheld (declare)</span></li>
             </ul>
           </div>
           <div>
             <a class="an-card-cta" id="link-wise" href="https://wise.com" target="_blank" rel="noopener noreferrer">Explore Wise →</a>
             <div class="an-card-note">
-              <strong>Conditions:</strong> Rates shown are net of Wise's fund fee. You must choose <em>either</em> Interest <em>or</em> 0.5% card cashback (cannot combine). €20k investor protection. Interest is paid gross and must be declared on your tax return.
+              <strong>Conditions:</strong> Rates shown are net of Wise's fund fee. €20k investor protection.
             </div>
           </div>
         </div>
@@ -259,16 +259,16 @@
               <div class="an-net-value" id="net-ly">+€251.00</div>
             </div>
             <ul class="an-breakdown-list">
-              <li><span>EUR Interest (12 mos)</span><span class="an-val-pos" id="eur-ly">+€251.00</span></li>
-              <li><span>USD Interest (12 mos)</span><span class="an-val-pos" id="usd-ly">+$0.00</span></li>
-              <li><span>GBP Interest (12 mos)</span><span class="an-val-pos" id="gbp-ly">+£0.00</span></li>
+              <li><span>EUR Interest</span><span class="an-val-pos" id="eur-ly">+€251.00</span></li>
+              <li><span>USD Interest</span><span class="an-val-pos" id="usd-ly">+$0.00</span></li>
+              <li><span>GBP Interest</span><span class="an-val-pos" id="gbp-ly">+£0.00</span></li>
               <li><span>Taxes</span><span>Not withheld (declare)</span></li>
             </ul>
           </div>
           <div>
             <a class="an-card-cta" id="link-ly" href="https://lightyear.com" target="_blank" rel="noopener noreferrer">Explore Lightyear →</a>
             <div class="an-card-note">
-              <strong>Conditions:</strong> Invested in BlackRock money-market funds across EUR, USD &amp; GBP Vaults with no balance cap and €0 monthly fee. €20k investor protection. Interest is paid gross and must be declared on your tax return.
+              <strong>Conditions:</strong> Invested in BlackRock money-market funds. €20k investor protection.
             </div>
           </div>
         </div>
@@ -285,16 +285,16 @@
               <div class="an-net-value" id="net-rev-flex">+€121.00</div>
             </div>
             <ul class="an-breakdown-list">
-              <li><span>EUR Interest (12 mos)</span><span class="an-val-pos" id="eur-rev-flex">+€121.00</span></li>
-              <li><span>USD Interest (12 mos)</span><span class="an-val-pos" id="usd-rev-flex">+$0.00</span></li>
-              <li><span>GBP Interest (12 mos)</span><span class="an-val-pos" id="gbp-rev-flex">+£0.00</span></li>
+              <li><span>EUR Interest</span><span class="an-val-pos" id="eur-rev-flex">+€121.00</span></li>
+              <li><span>USD Interest</span><span class="an-val-pos" id="usd-rev-flex">+$0.00</span></li>
+              <li><span>GBP Interest</span><span class="an-val-pos" id="gbp-rev-flex">+£0.00</span></li>
               <li><span>Taxes</span><span>Not withheld (declare)</span></li>
             </ul>
           </div>
           <div>
             <a class="an-card-cta" id="link-rev-flex" href="https://revolut.com" target="_blank" rel="noopener noreferrer">Explore Revolut →</a>
             <div class="an-card-note">
-              <strong>Conditions:</strong> Paid plans unlock higher EUR, USD &amp; GBP rates (annual plan fee is deducted from the net benefit above). €22k investor protection. Fund gains are paid gross and must be declared manually.
+              <strong>Conditions:</strong> Paid plans unlock higher EUR, USD &amp; GBP rates. €22k investor protection.
             </div>
           </div>
         </div>
@@ -311,16 +311,16 @@
               <div class="an-net-value" id="net-rev-sav">+€176.67</div>
             </div>
             <ul class="an-breakdown-list">
-              <li><span>EUR Interest (12 mos)</span><span class="an-val-pos" id="eur-rev-sav">+€176.67</span></li>
-              <li><span>USD Interest (12 mos)</span><span>$0.00 (EUR only)</span></li>
-              <li><span>GBP Interest (12 mos)</span><span>£0.00 (EUR only)</span></li>
+              <li><span>EUR Interest</span><span class="an-val-pos" id="eur-rev-sav">+€176.67</span></li>
+              <li><span>USD Interest</span><span>(EUR only)</span></li>
+              <li><span>GBP Interest</span><span>(EUR only)</span></li>
               <li><span>Taxes</span><span>Withheld automatically</span></li>
             </ul>
           </div>
           <div>
             <a class="an-card-cta" id="link-rev-sav" href="https://revolut.com" target="_blank" rel="noopener noreferrer">Explore Revolut →</a>
             <div class="an-card-note">
-              <strong>Conditions:</strong> EUR only. Requires at least <strong>3 card purchases of €5+ per month</strong> to unlock the rate. Blends 4 mos welcome promo + 8 mos standard rate (annual plan fee deducted above). €100k bank deposit protection.
+              <strong>Conditions:</strong> EUR only. Requires at least <strong>3 card purchases of €5+ per month</strong> to unlock the rate. €100k bank deposit protection.
             </div>
           </div>
         </div>
