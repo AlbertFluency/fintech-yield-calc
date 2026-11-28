@@ -1,0 +1,74 @@
+name: Auto-Update Benchmark & Platform Rates
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch live ECB, Fed, and BoE rates & update rates.json
+        run: |
+          python3 - << 'EOF'
+          import json, urllib.request, datetime
+
+          def fetch_csv_last(url):
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+              lines = urllib.request.urlopen(req, timeout=15).read().decode('utf-8').strip().splitlines()
+              return float(lines[-1].split(',')[-1])
+
+          with open('rates.json', 'r') as f:
+              data = json.load(f)
+
+          try:
+              ecb = fetch_csv_last('https://europa.eu')
+              delta_eur = ecb - data['tradeRepublic']['standardEur']
+              if abs(delta_eur) >= 0.01:
+                  data['tradeRepublic']['standardEur'] = round(ecb, 2)
+                  data['wise']['eur'] = round(max(0, data['wise']['eur'] + delta_eur), 2)
+                  data['lightyear']['eur'] = round(max(0, data['lightyear']['eur'] + delta_eur), 2)
+                  for p in data['revolutPlans'].values():
+                      p['flexEur'] = round(max(0, p['flexEur'] + delta_eur), 2)
+                      p['savBaseEur'] = round(max(0, p['savBaseEur'] + delta_eur), 2)
+          except Exception as e:
+              print('ECB skip:', e)
+
+          try:
+              fed = fetch_csv_last('https://stlouisfed.org')
+              est_wise_usd = round(fed - 0.28, 2)
+              delta_usd = est_wise_usd - data['wise']['usd']
+              if abs(delta_usd) >= 0.05:
+                  data['wise']['usd'] = est_wise_usd
+                  data['lightyear']['usd'] = round(max(0, data['lightyear']['usd'] + delta_usd), 2)
+                  for p in data['revolutPlans'].values():
+                      p['flexUsd'] = round(max(0, p['flexUsd'] + delta_usd), 2)
+          except Exception as e:
+              print('Fed skip:', e)
+
+          try:
+              boe = fetch_csv_last('https://stlouisfed.org')
+              est_wise_gbp = round(boe - 0.28, 2)
+              delta_gbp = est_wise_gbp - data['wise']['gbp']
+              if abs(delta_gbp) >= 0.05:
+                  data['wise']['gbp'] = est_wise_gbp
+                  data['lightyear']['gbp'] = round(max(0, data['lightyear']['gbp'] + delta_gbp), 2)
+                  for p in data['revolutPlans'].values():
+                      p['flexGbp'] = round(max(0, p['flexGbp'] + delta_gbp), 2)
+          except Exception as e:
+              print('BoE skip:', e)
+
+          data['lastUpdated'] = datetime.date.today().strftime('%b %d, %Y')
+          with open('rates.json', 'w') as f:
+              json.dump(data, f, indent=2)
+          EOF
+      - name: Commit updated rates
+        run: |
+          git config user.name "RateUpdaterBot"
+          git config user.email "bot@://github.com"
+          git add rates.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update benchmark rates" && git push)
