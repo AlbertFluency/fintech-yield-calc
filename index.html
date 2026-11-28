@@ -7,6 +7,39 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+      .an-banner-cta {
+      display: inline-block;
+      background: var(--accent-amber);
+      color: #FFFFFF !important;
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .an-banner-cta:hover { background: #B45309; }
+    .an-card-cta {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--text-primary);
+      color: #FFFFFF !important;
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      transition: background 0.15s ease;
+    }
+    .an-card-cta:hover { background: #374151; }
+    .an-platform-card.is-winner .an-card-cta { background: var(--accent-amber); }
+    .an-platform-card.is-winner .an-card-cta:hover { background: #B45309; }
+
   <style>
     :root {
       --bg-main: #FFFFFF;
@@ -95,7 +128,7 @@
   <div id="an-fintech-calc-wrapper">
     <div class="an-calc-card">
       <div class="an-instructions">
-        <strong>How to use this calculator:</strong> Enter how much cash you hold in <strong>EUR (€)</strong>, <strong>USD ($)</strong>, and <strong>GBP (£)</strong>, then select your Revolut plan and Trade Republic status. Individual currency earnings are shown on each card, while your <strong>Est. 1-Year Net Benefit</strong> is converted into <strong>EUR (€)</strong> (blending 4-month welcome promos and subtracting any paid plan fees).
+        <strong>How to use this calculator:</strong> Enter how much cash you hold in <strong>EUR (€)</strong>, <strong>USD ($)</strong>, and <strong>GBP (£)</strong>, then select a Revolut plan and Trade Republic status.
       </div>
 
       <div class="an-controls-grid">
@@ -178,7 +211,8 @@
             </ul>
           </div>
           <div class="an-card-note">
-            <strong>Conditions:</strong> EUR balances only. New client 4.00% promo applies up to €20k (until 01/03/2027), blended here as 4 mos promo + 8 mos standard. €100k bank deposit protection. Optional 1% Saveback requires €50/mo investing.
+            <a class="an-card-cta" id="link-tr" href="https://traderepublic.com" target="_blank" rel="noopener noreferrer">Explore Trade Republic →</a>
+            <strong>Conditions:</strong> EUR balances only. New client 4% promo applies up to €20k (until 01/03/2027). €100k bank deposit protection. Optional 1% Saveback requires €50/mo investing.
           </div>
         </div>
 
@@ -201,7 +235,8 @@
             </ul>
           </div>
           <div class="an-card-note">
-            <strong>Conditions:</strong> Rates shown are net of Wise's fund fee. You must choose <em>either</em> Interest <em>or</em> 0.5% card cashback (cannot combine). €20k investor protection. Interest is paid gross and must be declared on your tax return.
+            <a class="an-card-cta" id="link-wise" href="https://wise.com" target="_blank" rel="noopener noreferrer">Explore Wise →</a>
+            <strong>Conditions:</strong> Rates shown are net of Wise's fund fee. €20k investor protection. Interest must be declared on your tax return.
           </div>
         </div>
 
@@ -224,7 +259,8 @@
             </ul>
           </div>
           <div class="an-card-note">
-            <strong>Conditions:</strong> Invested in BlackRock money-market funds across EUR, USD &amp; GBP Vaults with no balance cap and €0 monthly fee. €20k investor protection. Interest is paid gross and must be declared on your tax return.
+            <a class="an-card-cta" id="link-ly" href="https://lightyear.com" target="_blank" rel="noopener noreferrer">Explore Lightyear →</a>
+            <strong>Conditions:</strong> Invested in BlackRock money-market funds across EUR, USD &amp; GBP Vaults with no balance cap and €0 monthly fee. €20k investor protection. Interest must be declared on your tax return.
           </div>
         </div>
 
@@ -247,7 +283,8 @@
             </ul>
           </div>
           <div class="an-card-note">
-            <strong>Conditions:</strong> Paid plans unlock higher EUR, USD &amp; GBP rates (annual plan fee is deducted from the net benefit above). €22k investor protection. Fund gains are paid gross and must be declared manually.
+            <a class="an-card-cta" id="link-rev-flex" href="https://revolut.com" target="_blank" rel="noopener noreferrer">Explore Revolut →</a>
+            <strong>Conditions:</strong> Paid plans unlock higher EUR, USD &amp; GBP rates (annual plan fee is deducted from the net benefit above). €22k investor protection. Fund gains must be declared manually.
           </div>
         </div>
 
@@ -270,7 +307,8 @@
             </ul>
           </div>
           <div class="an-card-note">
-            <strong>Conditions:</strong> EUR only. Requires at least <strong>3 card purchases of €5+ per month</strong> to unlock the rate. Blends 4 mos welcome promo + 8 mos standard rate (annual plan fee deducted above). €100k bank deposit protection.
+            <a class="an-card-cta" id="link-rev-sav" href="https://revolut.com" target="_blank" rel="noopener noreferrer">Explore Revolut →</a>
+            <strong>Conditions:</strong> EUR only. Requires at least <strong>3 card purchases of €5+ per month</strong> to unlock the rate. €100k bank deposit protection.
           </div>
         </div>
       </div>
@@ -295,6 +333,13 @@
 
       var rateData = {
         lastUpdated: 'Nov 28, 2026',
+             links: {
+       tradeRepublic: 'https://traderepublic.com',
+       wise: 'https://wise.com',
+       lightyear: 'https://lightyear.com',
+       revolutFlex: 'https://revolut.com',
+       revolutSavings: 'https://revolut.com'
+     },
         tradeRepublic: { standardEur: 2.50, promoEur: 4.00, promoCap: 20000 },
         wise: { eur: 2.32, usd: 3.66, gbp: 3.47 },
         lightyear: { eur: 2.51, usd: 4.05, gbp: 3.99 },
@@ -397,13 +442,20 @@
         document.getElementById('eur-rev-sav').textContent = fmtCur(revSavEurInt, '€', true);
         setNetDisplay('net-rev-sav', revSavNet);
 
+        var links = rateData.links || {};
         var contenders = [
-          { id: 'card-tr', name: 'Trade Republic', net: trEurInt },
-          { id: 'card-wise', name: 'Wise Interest', net: wiseNet },
-          { id: 'card-ly', name: 'Lightyear Vaults', net: lyNet },
-          { id: 'card-rev-flex', name: 'Revolut Flexible Funds (' + plan.name + ')', net: revFlexNet },
-          { id: 'card-rev-sav', name: 'Revolut Instant Savings (' + plan.name + ')', net: revSavNet }
+          { id: 'card-tr', shortName: 'Trade Republic', name: 'Trade Republic', net: trEurInt, url: links.tradeRepublic || 'https://traderepublic.com' },
+          { id: 'card-wise', shortName: 'Wise', name: 'Wise Interest', net: wiseNet, url: links.wise || 'https://wise.com' },
+          { id: 'card-ly', shortName: 'Lightyear', name: 'Lightyear Vaults', net: lyNet, url: links.lightyear || 'https://lightyear.com' },
+          { id: 'card-rev-flex', shortName: 'Revolut', name: 'Revolut Flexible Funds (' + plan.name + ')', net: revFlexNet, url: links.revolutFlex || 'https://revolut.com' },
+          { id: 'card-rev-sav', shortName: 'Revolut', name: 'Revolut Instant Savings (' + plan.name + ')', net: revSavNet, url: links.revolutSavings || 'https://revolut.com' }
         ];
+        document.getElementById('link-tr').href = contenders.at(0).url;
+        document.getElementById('link-wise').href = contenders.at(1).url;
+        document.getElementById('link-ly').href = contenders.at(2).url;
+        document.getElementById('link-rev-flex').href = contenders.at(3).url;
+        document.getElementById('link-rev-sav').href = contenders.at(4).url;
+
         contenders.sort(function (a, b) { return b.net - a.net; });
         var winner = contenders.at(0);
         var runnerUp = contenders.at(1);
@@ -428,9 +480,10 @@
           banner.innerHTML = '<span>Enter a balance in <strong>EUR</strong>, <strong>USD</strong>, or <strong>GBP</strong> above to see which platform treats your money best.</span>';
         } else {
           banner.innerHTML =
-            '<span>Winner for your profile: <strong>' + winner.name + '</strong> (<strong>' + fmtCur(winner.net, '€', true) + '/yr</strong>)</span>' +
-            '<span>Ahead of ' + runnerUp.name + ' by <strong>' + fmtCur(diff, '€', false) + '/yr</strong></span>';
+            '<span>Winner for your profile: <strong>' + winner.name + '</strong> (<strong>' + fmtCur(winner.net, '€', true) + '/yr</strong> • ahead by ' + fmtCur(diff, '€', false) + ')</span>' +
+            '<a class="an-banner-cta" href="' + winner.url + '" target="_blank" rel="noopener noreferrer">Explore ' + winner.shortName + ' →</a>';
         }
+
       }
 
       eurInput.addEventListener('input', function () { syncPair(eurInput, eurSlider, eurInput); });
