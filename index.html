@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best Cash Yield Calculator — Trade Republic, Wise, Lightyear & Revolut</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #FFFFFF;
+      --bg-soft: #F6F7F8;
+      --border-subtle: #E2E5E9;
+      --text-primary: #1E2226;
+      --text-secondary: #5A626A;
+      --accent-amber: #D97706;
+      --winner-green: #0F766E;
+      --winner-green-bg: #CCFBF1;
+      --danger-red: #B91C1C;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+    #an-fintech-calc-wrapper { max-width: 1080px; margin: 0 auto; padding: 12px 4px; }
+    .an-calc-card { background: var(--bg-main); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 28px; }
+    .an-instructions {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+    .an-instructions strong { color: #92400E; }
+    .an-controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .an-control-box { background: var(--bg-soft); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 15px; }
+    .an-label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .an-label { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .an-input-pill { display: flex; align-items: center; background: var(--bg-main); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+    .an-input-pill span { color: var(--text-secondary); font-weight: 600; font-size: 14px; margin-right: 4px; }
+    .an-input-pill input { width: 88px; border: none; outline: none; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: var(--text-primary); text-align: right; font-variant-numeric: tabular-nums; }
+    .an-slider { width: 100%; accent-color: var(--accent-amber); cursor: pointer; margin-top: 4px; }
+
+    .an-sub-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 16px; background: var(--bg-soft); border: 1px solid var(--border-subtle); border-radius: 10px; margin-bottom: 18px; }
+    .an-select-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .an-select-group label { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .an-select { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; color: var(--text-primary); background: var(--bg-main); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 7px 12px; cursor: pointer; outline: none; }
+    .an-select:focus { border-color: var(--accent-amber); }
+    .an-verified-pill { font-size: 11.5px; font-weight: 600; color: var(--winner-green); background: var(--winner-green-bg); padding: 5px 10px; border-radius: 999px; }
+    .an-summary-banner {
+      background: var(--text-primary);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 14.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .an-summary-banner strong { color: #FBBF24; }
+    .an-results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .an-platform-card { position: relative; background: var(--bg-main); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 22px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .an-platform-card.is-winner { border: 2px solid var(--accent-amber); background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 35%); }
+    .an-winner-badge { position: absolute; top: -11px; right: 14px; background: var(--accent-amber); color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+    .an-platform-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .an-platform-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700; color: var(--text-primary); line-height: 1.25; }
+    .an-apy-tag { font-size: 11.5px; font-weight: 700; color: var(--winner-green); background: var(--winner-green-bg); padding: 3px 8px; border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .an-platform-sub { font-size: 12px; color: var(--text-secondary); margin-bottom: 14px; min-height: 34px; }
+    .an-net-box { background: var(--bg-soft); border-radius: 8px; padding: 13px; margin-bottom: 14px; text-align: center; }
+    .an-net-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); margin-bottom: 4px; }
+    .an-net-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .an-net-value.negative { color: var(--danger-red); }
+    .an-breakdown-list { list-style: none; padding: 0; margin: 0 0 14px 0; font-size: 12.5px; }
+    .an-breakdown-list li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--bg-soft); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .an-breakdown-list li:last-child { border-bottom: none; font-weight: 600; color: var(--text-primary); }
+    .an-val-pos { color: var(--winner-green); font-weight: 600; }
+    .an-card-note { font-size: 11px; color: var(--text-secondary); background: var(--bg-soft); padding: 9px 10px; border-radius: 6px; line-height: 1.45; }
+    .an-footer-fx { margin-top: 18px; font-size: 11.5px; color: var(--text-secondary); text-align: right; }
+    @media (max-width: 640px) { .an-calc-card { padding: 18px 14px; } .an-net-value { font-size: 23px; } }
+  </style>
+</head>
+
+<body>
+  <div id="an-fintech-calc-wrapper">
+    <div class="an-calc-card">
+      <div class="an-instructions">
+        <strong>How to use this calculator:</strong> Enter how much cash you hold in <strong>EUR (€)</strong>, <strong>USD ($)</strong>, and <strong>GBP (£)</strong>, then select your Revolut plan and Trade Republic status. Individual currency earnings are shown on each card, while your <strong>Est. 1-Year Net Benefit</strong> is converted into <strong>EUR (€)</strong> (blending 4-month welcome promos and subtracting any paid plan fees).
+      </div>
+
+      <div class="an-controls-grid">
+        <div class="an-control-box">
+          <div class="an-label-row">
+            <label class="an-label" for="an-eur-input">Euro Cash Balance</label>
+            <div class="an-input-pill">
+              <span>€</span>
+              <input type="number" id="an-eur-input" value="10000" min="0" max="500000" step="500">
+            </div>
+          </div>
+          <input type="range" id="an-eur-slider" class="an-slider" min="0" max="100000" step="500" value="10000">
+        </div>
+
+        <div class="an-control-box">
+          <div class="an-label-row">
+            <label class="an-label" for="an-usd-input">USD Cash Balance</label>
+            <div class="an-input-pill">
+              <span>$</span>
+              <input type="number" id="an-usd-input" value="0" min="0" max="500000" step="500">
+            </div>
+          </div>
+          <input type="range" id="an-usd-slider" class="an-slider" min="0" max="100000" step="500" value="0">
+        </div>
+
+        <div class="an-control-box">
+          <div class="an-label-row">
+            <label class="an-label" for="an-gbp-input">GBP Cash Balance</label>
+            <div class="an-input-pill">
+              <span>£</span>
+              <input type="number" id="an-gbp-input" value="0" min="0" max="500000" step="500">
+            </div>
+          </div>
+          <input type="range" id="an-gbp-slider" class="an-slider" min="0" max="100000" step="500" value="0">
+        </div>
+      </div>
+
+      <div class="an-sub-row">
+        <div class="an-select-group">
+          <label for="an-revolut-plan">Revolut Plan:</label>
+          <select id="an-revolut-plan" class="an-select">
+            <option value="standard" selected>Standard (€0/mo)</option>
+            <option value="plus">Plus (€3.99/mo)</option>
+            <option value="premium">Premium (€9.99/mo)</option>
+            <option value="metal">Metal (€15.99/mo)</option>
+            <option value="ultra">Ultra (€55.00/mo)</option>
+          </select>
+
+          <label for="an-tr-status">Trade Republic Status:</label>
+          <select id="an-tr-status" class="an-select">
+            <option value="promo" selected>New Customer (4% 4-Mo Promo + Standard)</option>
+            <option value="standard">Existing Customer (Standard Rate Only)</option>
+          </select>
+        </div>
+
+        <div class="an-verified-pill" id="an-verified-badge">Rates updated: Nov 28, 2026</div>
+      </div>
+
+      <div class="an-summary-banner" id="an-summary-banner">
+        <span>Calculating best option for your cash balances...</span>
+      </div>
+
+      <div class="an-results-grid">
+        <div class="an-platform-card" id="card-tr">
+          <div>
+            <div class="an-platform-header">
+              <span class="an-platform-name">Trade Republic</span>
+              <span class="an-apy-tag" id="badge-tr">3.00% Avg</span>
+            </div>
+            <div class="an-platform-sub" id="sub-tr">EUR only • 4 mos at 4.00% (≤€20k) + 8 mos standard</div>
+            <div class="an-net-box">
+              <div class="an-net-label">Est. 1-Year Net Benefit</div>
+              <div class="an-net-value" id="net-tr">+€300.00</div>
+            </div>
+            <ul class="an-breakdown-list">
+              <li><span>EUR Interest (12 mos)</span><span class="an-val-pos" id="eur-tr">+€300.00</span></li>
+              <li><span>USD Interest (12 mos)</span><span>$0.00 (EUR only)</span></li>
+              <li><span>GBP Interest (12 mos)</span><span>£0.00 (EUR only)</span></li>
+              <li><span>Taxes</span><span>Withheld automatically</span></li>
+            </ul>
+          </div>
+          <div class="an-card-note">
+            <strong>Conditions:</strong> EUR balances only. New client 4.00% promo applies up to €20k (until 01/03/2027), blended here as 4 mos promo + 8 mos standard. €100k bank deposit protection. Optional 1% Saveback requires €50/mo investing.
+          </div>
+        </div>
+
+        <div class="an-platform-card" id="card-wise">
+          <div>
+            <div class="an-platform-header">
+              <span class="an-platform-name">Wise Interest</span>
+              <span class="an-apy-tag" id="badge-wise">2.32% EUR</span>
+            </div>
+            <div class="an-platform-sub" id="sub-wise">EUR, USD &amp; GBP • €0/mo plan fee</div>
+            <div class="an-net-box">
+              <div class="an-net-label">Est. 1-Year Net Benefit</div>
+              <div class="an-net-value" id="net-wise">+€232.00</div>
+            </div>
+            <ul class="an-breakdown-list">
+              <li><span>EUR Interest (12 mos)</span><span class="an-val-pos" id="eur-wise">+€232.00</span></li>
+              <li><span>USD Interest (12 mos)</span><span class="an-val-pos" id="usd-wise">+$0.00</span></li>
+              <li><span>GBP Interest (12 mos)</span><span class="an-val-pos" id="gbp-wise">+£0.00</span></li>
+              <li><span>Taxes</span><span>Not withheld (declare)</span></li>
+            </ul>
+          </div>
+          <div class="an-card-note">
+            <strong>Conditions:</strong> Rates shown are net of Wise's fund fee. You must choose <em>either</em> Interest <em>or</em> 0.5% card cashback (cannot combine). €20k investor protection. Interest is paid gross and must be declared on your tax return.
+          </div>
+        </div>
+
+        <div class="an-platform-card" id="card-ly">
+          <div>
+            <div class="an-platform-header">
+              <span class="an-platform-name">Lightyear Vaults</span>
+              <span class="an-apy-tag" id="badge-ly">2.51% EUR</span>
+            </div>
+            <div class="an-platform-sub" id="sub-ly">EUR, USD &amp; GBP • €0/mo plan fee</div>
+            <div class="an-net-box">
+              <div class="an-net-label">Est. 1-Year Net Benefit</div>
+              <div class="an-net-value" id="net-ly">+€251.00</div>
+            </div>
+            <ul class="an-breakdown-list">
+              <li><span>EUR Interest (12 mos)</span><span class="an-val-pos" id="eur-ly">+€251.00</span></li>
+              <li><span>USD Interest (12 mos)</span><span class="an-val-pos" id="usd-ly">+$0.00</span></li>
+              <li><span>GBP Interest (12 mos)</span><span class="an-val-pos" id="gbp-ly">+£0.00</span></li>
+              <li><span>Taxes</span><span>Not withheld (declare)</span></li>
+            </ul>
+          </div>
+          <div class="an-card-note">
+            <strong>Conditions:</strong> Invested in BlackRock money-market funds across EUR, USD &amp; GBP Vaults with no balance cap and €0 monthly fee. €20k investor protection. Interest is paid gross and must be declared on your tax return.
+          </div>
+        </div>
+
+        <div class="an-platform-card" id="card-rev-flex">
+          <div>
+            <div class="an-platform-header">
+              <span class="an-platform-name">Revolut Flexible Funds</span>
+              <span class="an-apy-tag" id="badge-rev-flex">1.21% EUR</span>
+            </div>
+            <div class="an-platform-sub" id="sub-rev-flex">EUR, USD &amp; GBP • Standard Plan (€0/mo)</div>
+            <div class="an-net-box">
+              <div class="an-net-label">Est. 1-Year Net Benefit</div>
+              <div class="an-net-value" id="net-rev-flex">+€121.00</div>
+            </div>
+            <ul class="an-breakdown-list">
+              <li><span>EUR Interest (12 mos)</span><span class="an-val-pos" id="eur-rev-flex">+€121.00</span></li>
+              <li><span>USD Interest (12 mos)</span><span class="an-val-pos" id="usd-rev-flex">+$0.00</span></li>
+              <li><span>GBP Interest (12 mos)</span><span class="an-val-pos" id="gbp-rev-flex">+£0.00</span></li>
+              <li><span>Taxes</span><span>Not withheld (declare)</span></li>
+            </ul>
+          </div>
+          <div class="an-card-note">
+            <strong>Conditions:</strong> Paid plans unlock higher EUR, USD &amp; GBP rates (annual plan fee is deducted from the net benefit above). €22k investor protection. Fund gains are paid gross and must be declared manually.
+          </div>
+        </div>
+
+        <div class="an-platform-card" id="card-rev-sav">
+          <div>
+            <div class="an-platform-header">
+              <span class="an-platform-name">Revolut Instant Savings</span>
+              <span class="an-apy-tag" id="badge-rev-sav">1.76% Avg</span>
+            </div>
+            <div class="an-platform-sub" id="sub-rev-sav">EUR only • 4 mos promo + 8 mos standard</div>
+            <div class="an-net-box">
+              <div class="an-net-label">Est. 1-Year Net Benefit</div>
+              <div class="an-net-value" id="net-rev-sav">+€176.67</div>
+            </div>
+            <ul class="an-breakdown-list">
+              <li><span>EUR Interest (12 mos)</span><span class="an-val-pos" id="eur-rev-sav">+€176.67</span></li>
+              <li><span>USD Interest (12 mos)</span><span>$0.00 (EUR only)</span></li>
+              <li><span>GBP Interest (12 mos)</span><span>£0.00 (EUR only)</span></li>
+              <li><span>Taxes</span><span>Withheld automatically</span></li>
+            </ul>
+          </div>
+          <div class="an-card-note">
+            <strong>Conditions:</strong> EUR only. Requires at least <strong>3 card purchases of €5+ per month</strong> to unlock the rate. Blends 4 mos welcome promo + 8 mos standard rate (annual plan fee deducted above). €100k bank deposit protection.
+          </div>
+        </div>
+      </div>
+
+      <div class="an-footer-fx" id="an-footer-fx">
+        Live conversion rates used: 1 USD = €0.92 | 1 GBP = €1.17
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var eurInput = document.getElementById('an-eur-input');
+      var eurSlider = document.getElementById('an-eur-slider');
+      var usdInput = document.getElementById('an-usd-input');
+      var usdSlider = document.getElementById('an-usd-slider');
+      var gbpInput = document.getElementById('an-gbp-input');
+      var gbpSlider = document.getElementById('an-gbp-slider');
+      var revPlanSelect = document.getElementById('an-revolut-plan');
+      var trStatusSelect = document.getElementById('an-tr-status');
+      var fxToEur = { USD: 0.92, GBP: 1.17 };
+
+      var rateData = {
+        lastUpdated: 'Nov 28, 2026',
+        tradeRepublic: { standardEur: 2.50, promoEur: 4.00, promoCap: 20000 },
+        wise: { eur: 2.32, usd: 3.66, gbp: 3.47 },
+        lightyear: { eur: 2.51, usd: 4.05, gbp: 3.99 },
+        revolutPlans: {
+          standard: { name: 'Standard', monthlyFee: 0,     flexEur: 1.21, flexUsd: 2.33, flexGbp: 2.64, savPromoEur: 2.75, savBaseEur: 1.27 },
+          plus:     { name: 'Plus',     monthlyFee: 3.99,  flexEur: 1.21, flexUsd: 2.33, flexGbp: 2.64, savPromoEur: 2.75, savBaseEur: 1.27 },
+          premium:  { name: 'Premium',  monthlyFee: 9.99,  flexEur: 1.56, flexUsd: 2.93, flexGbp: 3.14, savPromoEur: 3.00, savBaseEur: 1.52 },
+          metal:    { name: 'Metal',    monthlyFee: 15.99, flexEur: 1.91, flexUsd: 3.43, flexGbp: 3.64, savPromoEur: 3.50, savBaseEur: 2.02 },
+          ultra:    { name: 'Ultra',    monthlyFee: 55.00, flexEur: 2.06, flexUsd: 3.68, flexGbp: 3.79, savPromoEur: 3.50, savBaseEur: 2.27 }
+        }
+      };
+
+      function fmtCur(val, symbol, showPlus) {
+        var absVal = Math.abs(val).toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (val < -0.005) return '-' + symbol + absVal;
+        if (val > 0.005 && showPlus) return '+' + symbol + absVal;
+        return symbol + absVal;
+      }
+
+      function syncPair(inputEl, sliderEl, source) {
+        var val = parseFloat(source.value);
+        if (isNaN(val) || val < 0) val = 0;
+        if (source === inputEl) sliderEl.value = Math.min(val, 100000);
+        else inputEl.value = val;
+        calculate();
+      }
+
+      function setNetDisplay(elId, val) {
+        var el = document.getElementById(elId);
+        el.textContent = fmtCur(val, '€', true);
+        if (val < -0.005) el.classList.add('negative');
+        else el.classList.remove('negative');
+      }
+
+      function calculate() {
+        var eur = Math.max(0, parseFloat(eurInput.value) || 0);
+        var usd = Math.max(0, parseFloat(usdInput.value) || 0);
+        var gbp = Math.max(0, parseFloat(gbpInput.value) || 0);
+
+        var tr = rateData.tradeRepublic;
+        var trEurInt = 0;
+        var trBadgeText = tr.standardEur.toFixed(2) + '% EUR';
+
+        if (trStatusSelect.value === 'promo') {
+          var tier1 = Math.min(eur, tr.promoCap);
+          var tier2 = Math.max(0, eur - tr.promoCap);
+          trEurInt = ((tier1 * (tr.promoEur / 100) + tier2 * (tr.standardEur / 100)) * (4 / 12)) + ((eur * (tr.standardEur / 100)) * (8 / 12));
+          var effTrRate = eur > 0 ? (trEurInt / eur) * 100 : ((tr.promoEur * 4 + tr.standardEur * 8) / 12);
+          trBadgeText = effTrRate.toFixed(2) + '% Avg';
+          document.getElementById('sub-tr').textContent = 'EUR only • 4 mos at ' + tr.promoEur.toFixed(2) + '% (≤€20k) + 8 mos at ' + tr.standardEur.toFixed(2) + '%';
+        } else {
+          trEurInt = eur * (tr.standardEur / 100);
+          document.getElementById('sub-tr').textContent = 'EUR only • Uncapped ' + tr.standardEur.toFixed(2) + '% standard rate';
+        }
+        document.getElementById('badge-tr').textContent = trBadgeText;
+        document.getElementById('eur-tr').textContent = fmtCur(trEurInt, '€', true);
+        setNetDisplay('net-tr', trEurInt);
+
+        var w = rateData.wise;
+        var wiseEurInt = eur * (w.eur / 100);
+        var wiseUsdInt = usd * (w.usd / 100);
+        var wiseGbpInt = gbp * (w.gbp / 100);
+        var wiseNet = wiseEurInt + (wiseUsdInt * fxToEur.USD) + (wiseGbpInt * fxToEur.GBP);
+        document.getElementById('badge-wise').textContent = w.eur.toFixed(2) + '% EUR';
+        document.getElementById('eur-wise').textContent = fmtCur(wiseEurInt, '€', true);
+        document.getElementById('usd-wise').textContent = fmtCur(wiseUsdInt, '$', true);
+        document.getElementById('gbp-wise').textContent = fmtCur(wiseGbpInt, '£', true);
+        setNetDisplay('net-wise', wiseNet);
+
+        var ly = rateData.lightyear;
+        var lyEurInt = eur * (ly.eur / 100);
+        var lyUsdInt = usd * (ly.usd / 100);
+        var lyGbpInt = gbp * (ly.gbp / 100);
+        var lyNet = lyEurInt + (lyUsdInt * fxToEur.USD) + (lyGbpInt * fxToEur.GBP);
+        document.getElementById('badge-ly').textContent = ly.eur.toFixed(2) + '% EUR';
+        document.getElementById('eur-ly').textContent = fmtCur(lyEurInt, '€', true);
+        document.getElementById('usd-ly').textContent = fmtCur(lyUsdInt, '$', true);
+        document.getElementById('gbp-ly').textContent = fmtCur(lyGbpInt, '£', true);
+        setNetDisplay('net-ly', lyNet);
+
+        var plan = rateData.revolutPlans[revPlanSelect.value] || rateData.revolutPlans.standard;
+        var revAnnualFee = plan.monthlyFee * 12;
+
+        var revFlexEurInt = eur * (plan.flexEur / 100);
+        var revFlexUsdInt = usd * (plan.flexUsd / 100);
+        var revFlexGbpInt = gbp * (plan.flexGbp / 100);
+        var revFlexNet = revFlexEurInt + (revFlexUsdInt * fxToEur.USD) + (revFlexGbpInt * fxToEur.GBP) - revAnnualFee;
+        document.getElementById('badge-rev-flex').textContent = plan.flexEur.toFixed(2) + '% EUR';
+        document.getElementById('sub-rev-flex').textContent = 'EUR, USD & GBP • ' + plan.name + ' (€' + plan.monthlyFee.toFixed(2) + '/mo)';
+        document.getElementById('eur-rev-flex').textContent = fmtCur(revFlexEurInt, '€', true);
+        document.getElementById('usd-rev-flex').textContent = fmtCur(revFlexUsdInt, '$', true);
+        document.getElementById('gbp-rev-flex').textContent = fmtCur(revFlexGbpInt, '£', true);
+        setNetDisplay('net-rev-flex', revFlexNet);
+
+        var savBlendedRate = ((plan.savPromoEur * 4) + (plan.savBaseEur * 8)) / 12;
+        var revSavEurInt = eur * (savBlendedRate / 100);
+        var revSavNet = revSavEurInt - revAnnualFee;
+        document.getElementById('badge-rev-sav').textContent = savBlendedRate.toFixed(2) + '% Avg';
+        document.getElementById('sub-rev-sav').textContent = 'EUR only • 4 mos at ' + plan.savPromoEur.toFixed(2) + '% + 8 mos at ' + plan.savBaseEur.toFixed(2) + '%';
+        document.getElementById('eur-rev-sav').textContent = fmtCur(revSavEurInt, '€', true);
+        setNetDisplay('net-rev-sav', revSavNet);
+
+        var contenders = [
+          { id: 'card-tr', name: 'Trade Republic', net: trEurInt },
+          { id: 'card-wise', name: 'Wise Interest', net: wiseNet },
+          { id: 'card-ly', name: 'Lightyear Vaults', net: lyNet },
+          { id: 'card-rev-flex', name: 'Revolut Flexible Funds (' + plan.name + ')', net: revFlexNet },
+          { id: 'card-rev-sav', name: 'Revolut Instant Savings (' + plan.name + ')', net: revSavNet }
+        ];
+        contenders.sort(function (a, b) { return b.net - a.net; });
+        var winner = contenders.at(0);
+        var runnerUp = contenders.at(1);
+        var diff = winner.net - runnerUp.net;
+
+        for (var i = 0; i < contenders.length; i++) {
+          var cardEl = document.getElementById(contenders.at(i).id);
+          var oldBadge = cardEl.querySelector('.an-winner-badge');
+          if (oldBadge) oldBadge.remove();
+          cardEl.classList.remove('is-winner');
+        }
+
+        var winCard = document.getElementById(winner.id);
+        winCard.classList.add('is-winner');
+        var badge = document.createElement('div');
+        badge.className = 'an-winner-badge';
+        badge.textContent = 'Best Match';
+        winCard.appendChild(badge);
+
+        var banner = document.getElementById('an-summary-banner');
+        if (eur === 0 && usd === 0 && gbp === 0) {
+          banner.innerHTML = '<span>Enter a balance in <strong>EUR</strong>, <strong>USD</strong>, or <strong>GBP</strong> above to see which platform treats your money best.</span>';
+        } else {
+          banner.innerHTML =
+            '<span>Winner for your profile: <strong>' + winner.name + '</strong> (<strong>' + fmtCur(winner.net, '€', true) + '/yr</strong>)</span>' +
+            '<span>Ahead of ' + runnerUp.name + ' by <strong>' + fmtCur(diff, '€', false) + '/yr</strong></span>';
+        }
+      }
+
+      eurInput.addEventListener('input', function () { syncPair(eurInput, eurSlider, eurInput); });
+      eurSlider.addEventListener('input', function () { syncPair(eurInput, eurSlider, eurSlider); });
+      usdInput.addEventListener('input', function () { syncPair(usdInput, usdSlider, usdInput); });
+      usdSlider.addEventListener('input', function () { syncPair(usdInput, usdSlider, usdSlider); });
+      gbpInput.addEventListener('input', function () { syncPair(gbpInput, gbpSlider, gbpInput); });
+      gbpSlider.addEventListener('input', function () { syncPair(gbpInput, gbpSlider, gbpSlider); });
+      revPlanSelect.addEventListener('change', calculate);
+      trStatusSelect.addEventListener('change', calculate);
+
+      fetch('https://frankfurter.app')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.rates && d.rates.USD && d.rates.GBP) {
+            fxToEur.USD = 1 / d.rates.USD;
+            fxToEur.GBP = 1 / d.rates.GBP;
+            document.getElementById('an-footer-fx').textContent =
+              'Live ECB exchange rates: 1 USD = €' + fxToEur.USD.toFixed(4) + ' | 1 GBP = €' + fxToEur.GBP.toFixed(4);
+            calculate();
+          }
+        })
+        .catch(function () {});
+
+      fetch('./rates.json?t=' + Date.now())
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (json) {
+          if (json && json.tradeRepublic) {
+            rateData = json;
+            if (json.lastUpdated) {
+              document.getElementById('an-verified-badge').textContent = 'Rates updated: ' + json.lastUpdated;
+            }
+            calculate();
+          }
+        })
+        .catch(function () {});
+
+      calculate();
+    })();
+  </script>
+</body>
+</html>

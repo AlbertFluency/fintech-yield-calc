@@ -1,0 +1,13 @@
+{
+  "lastUpdated": "Nov 28, 2026",
+  "tradeRepublic": { "standardEur": 2.50, "promoEur": 4.00, "promoCap": 20000 },
+  "wise": { "eur": 2.32, "usd": 3.66, "gbp": 3.47 },
+  "lightyear": { "eur": 2.51, "usd": 4.05, "gbp": 3.99 },
+  "revolutPlans": {
+    "standard": { "name": "Standard", "monthlyFee": 0,     "flexEur": 1.21, "flexUsd": 2.33, "flexGbp": 2.64, "savPromoEur": 2.75, "savBaseEur": 1.27 },
+    "plus":     { "name": "Plus",     "monthlyFee": 3.99,  "flexEur": 1.21, "flexUsd": 2.33, "flexGbp": 2.64, "savPromoEur": 2.75, "savBaseEur": 1.27 },
+    "premium":  { "name": "Premium",  "monthlyFee": 9.99,  "flexEur": 1.56, "flexUsd": 2.93, "flexGbp": 3.14, "savPromoEur": 3.00, "savBaseEur": 1.52 },
+    "metal":    { "name": "Metal",    "monthlyFee": 15.99, "flexEur": 1.91, "flexUsd": 3.43, "flexGbp": 3.64, "savPromoEur": 3.50, "savBaseEur": 2.02 },
+    "ultra":    { "name": "Ultra",    "monthlyFee": 55.00, "flexEur": 2.06, "flexUsd": 3.68, "flexGbp": 3.79, "savPromoEur": 3.50, "savBaseEur": 2.27 }
+  }
+}
