@@ -1,72 +1,80 @@
-{
-  "lastUpdated": "Dec 02, 2026",
-  "links": {
-    "tradeRepublic": "https://traderepublic.com",
-    "wise": "https://wise.com",
-    "lightyear": "https://lightyear.com",
-    "revolutFlex": "https://revolut.com",
-    "revolutSavings": "https://revolut.com"
-  },
-  "tradeRepublic": {
-    "standardEur": 2.5,
-    "promoEur": 4.0,
-    "promoCap": 20000
-  },
-  "wise": {
-    "eur": 2.32,
-    "usd": 3.66,
-    "gbp": 3.47
-  },
-  "lightyear": {
-    "eur": 2.51,
-    "usd": 4.05,
-    "gbp": 3.99
-  },
-  "revolutPlans": {
-    "standard": {
-      "name": "Standard",
-      "monthlyFee": 0,
-      "flexEur": 1.21,
-      "flexUsd": 2.33,
-      "flexGbp": 2.64,
-      "savPromoEur": 2.75,
-      "savBaseEur": 1.27
-    },
-    "plus": {
-      "name": "Plus",
-      "monthlyFee": 3.99,
-      "flexEur": 1.21,
-      "flexUsd": 2.33,
-      "flexGbp": 2.64,
-      "savPromoEur": 2.75,
-      "savBaseEur": 1.27
-    },
-    "premium": {
-      "name": "Premium",
-      "monthlyFee": 9.99,
-      "flexEur": 1.56,
-      "flexUsd": 2.93,
-      "flexGbp": 3.14,
-      "savPromoEur": 3.0,
-      "savBaseEur": 1.52
-    },
-    "metal": {
-      "name": "Metal",
-      "monthlyFee": 15.99,
-      "flexEur": 1.91,
-      "flexUsd": 3.43,
-      "flexGbp": 3.64,
-      "savPromoEur": 3.5,
-      "savBaseEur": 2.02
-    },
-    "ultra": {
-      "name": "Ultra",
-      "monthlyFee": 55.0,
-      "flexEur": 2.06,
-      "flexUsd": 3.68,
-      "flexGbp": 3.79,
-      "savPromoEur": 3.5,
-      "savBaseEur": 2.27
-    }
-  }
-}
+name: Auto-Update Benchmark & Platform Rates
+on:
+  schedule:
+    - cron: '0 7 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch live ECB, Fed, and BoE rates & update rates.json
+        run: |
+          python3 - << 'EOF'
+          import json, urllib.request, datetime
+
+          def fetch_csv_last(url):
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+              lines = urllib.request.urlopen(req, timeout=15).read().decode('utf-8').strip().splitlines()
+              return float(lines[-1].split(',')[-1])
+
+          with open('rates.json', 'r') as f:
+              data = json.load(f)
+
+          rate_changed = False
+
+          try:
+              ecb = fetch_csv_last('https://europa.eu')
+              delta_eur = ecb - data['tradeRepublic']['standardEur']
+              if abs(delta_eur) >= 0.01:
+                  rate_changed = True
+                  data['tradeRepublic']['standardEur'] = round(ecb, 2)
+                  data['wise']['eur'] = round(max(0, data['wise']['eur'] + delta_eur), 2)
+                  data['lightyear']['eur'] = round(max(0, data['lightyear']['eur'] + delta_eur), 2)
+                  for p in data['revolutPlans'].values():
+                      p['flexEur'] = round(max(0, p['flexEur'] + delta_eur), 2)
+                      p['savBaseEur'] = round(max(0, p['savBaseEur'] + delta_eur), 2)
+          except Exception as e:
+              print('ECB skip:', e)
+
+          try:
+              fed = fetch_csv_last('https://stlouisfed.org')
+              est_wise_usd = round(fed - 0.28, 2)
+              delta_usd = est_wise_usd - data['wise']['usd']
+              if abs(delta_usd) >= 0.05:
+                  rate_changed = True
+                  data['wise']['usd'] = est_wise_usd
+                  data['lightyear']['usd'] = round(max(0, data['lightyear']['usd'] + delta_usd), 2)
+                  for p in data['revolutPlans'].values():
+                      p['flexUsd'] = round(max(0, p['flexUsd'] + delta_usd), 2)
+          except Exception as e:
+              print('Fed skip:', e)
+
+          try:
+              boe = fetch_csv_last('https://stlouisfed.org')
+              est_wise_gbp = round(boe - 0.28, 2)
+              delta_gbp = est_wise_gbp - data['wise']['gbp']
+              if abs(delta_gbp) >= 0.05:
+                  rate_changed = True
+                  data['wise']['gbp'] = est_wise_gbp
+                  data['lightyear']['gbp'] = round(max(0, data['lightyear']['gbp'] + delta_gbp), 2)
+                  for p in data['revolutPlans'].values():
+                      p['flexGbp'] = round(max(0, p['flexGbp'] + delta_gbp), 2)
+          except Exception as e:
+              print('BoE skip:', e)
+
+          if rate_changed:
+              data['lastUpdated'] = datetime.date.today().strftime('%b %d, %Y')
+              with open('rates.json', 'w') as f:
+                  json.dump(data, f, indent=2)
+          EOF
+      - name: Commit updated rates
+        run: |
+          git config user.name "RateUpdaterBot"
+          git config user.email "bot@://github.com"
+          git add rates.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update benchmark rates" && git push)
